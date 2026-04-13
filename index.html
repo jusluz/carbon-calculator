@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carbon Calculator | Transporte</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <p class="pill">Calculadora de Emissão de Carbono</p>
+      <h1 class="title-row">
+        <img class="title-leaf" src="./img/leaf.svg" alt="Folha verde" />
+        <span>Impacto do Transporte em CO₂</span>
+      </h1>
+      <p class="subtitle">Compare emissões, economia ambiental e custo de compensação em créditos de carbono.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card" aria-label="Entrada de dados">
+        <h2>1) Distância da viagem</h2>
+
+        <div class="field-grid">
+          <div>
+            <label for="origin">Origem (modo automático)</label>
+            <select id="origin">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div>
+            <label for="destination">Destino (modo automático)</label>
+            <select id="destination">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 0.75rem;">
+          <label for="manualDistance">Distância manual (km)</label>
+          <input id="manualDistance" type="number" min="0" step="1" placeholder="Ex: 350" />
+          <p class="muted">Ao informar distância manual, o modo automático é desativado.</p>
+        </div>
+
+        <div class="field-grid" style="margin-top: 0.75rem;">
+          <div>
+            <label for="selectedTransport">Transporte escolhido</label>
+            <select id="selectedTransport" aria-label="Transporte escolhido para cálculo de economia">
+              <option value="bike">Bicicleta</option>
+              <option value="bus">Ônibus</option>
+              <option value="car">Carro</option>
+              <option value="truck">Caminhão</option>
+            </select>
+          </div>
+          <div>
+            <label for="creditPrice">Preço do crédito (R$/crédito)</label>
+            <input id="creditPrice" type="range" min="25" max="85" step="1" value="45" />
+            <p class="muted">Preço atual: <strong id="priceDisplay">R$ 45,00</strong></p>
+          </div>
+        </div>
+
+        <div class="result-distance" id="distanceInfo">
+          Distância atual: <strong>0 km</strong> <span class="muted">(selecione origem/destino ou use o modo
+            manual)</span>
+        </div>
+
+        <div class="kpi">
+          <span>Emissão total do transporte escolhido</span>
+          <strong id="selectedEmission">0,00 kg CO₂</strong>
+        </div>
+      </article>
+
+      <article class="card stack" aria-label="Resultados">
+        <section>
+          <h2>2) Comparativo visual de emissões</h2>
+          <ul class="comparison-list">
+            <li class="bar-row">
+              <span>Bicicleta</span>
+              <div class="bar-track">
+                <div class="bar-fill bike" id="barBike"></div>
+              </div>
+              <strong id="valueBike">0,00 kg</strong>
+            </li>
+            <li class="bar-row">
+              <span>Ônibus</span>
+              <div class="bar-track">
+                <div class="bar-fill bus" id="barBus"></div>
+              </div>
+              <strong id="valueBus">0,00 kg</strong>
+            </li>
+            <li class="bar-row">
+              <span>Carro</span>
+              <div class="bar-track">
+                <div class="bar-fill car" id="barCar"></div>
+              </div>
+              <strong id="valueCar">0,00 kg</strong>
+            </li>
+            <li class="bar-row">
+              <span>Caminhão</span>
+              <div class="bar-track">
+                <div class="bar-fill truck" id="barTruck"></div>
+              </div>
+              <strong id="valueTruck">0,00 kg</strong>
+            </li>
+          </ul>
+        </section>
+
+        <section class="highlight">
+          <h3>3) Economia ambiental vs Carro</h3>
+          <div class="value" id="savingsValue">0,00 kg CO₂ evitados</div>
+          <p class="muted" id="savingsText">Escolha um transporte para comparar com o carro.</p>
+        </section>
+
+        <section class="highlight">
+          <h3>4) Compensação por créditos de carbono</h3>
+          <p class="muted">1 crédito = 1.000 kg CO₂</p>
+          <div class="inline">
+            <div><strong id="creditsNeeded">0,0000</strong> créditos</div>
+            <div>•</div>
+            <div><strong id="offsetCost">R$ 0,00</strong> custo estimado</div>
+          </div>
+        </section>
+
+        <section>
+          <h3>5) Equivalências ambientais</h3>
+          <div class="equiv-grid">
+            <article class="equiv-item">
+              Árvores necessárias (absorção anual)
+              <strong id="eqTrees">0,00 árvores</strong>
+            </article>
+            <article class="equiv-item">
+              Horas de lâmpada LED 10W ligada
+              <strong id="eqLedHours">0,0 h</strong>
+            </article>
+            <article class="equiv-item">
+              Banhos quentes de 10 min
+              <strong id="eqShowers">0,0 banhos</strong>
+            </article>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <footer>
+      Fatores usados (kg CO₂/km): Bicicleta 0.00, Ônibus 0.089, Carro 0.12, Caminhão 0.96 • Referências: EPA, DEFRA e
+      IPCC (valores médios).
+    </footer>
+  </main>
+
+  <script src="./js/script.js"></script>
+</body>
+
+</html>
